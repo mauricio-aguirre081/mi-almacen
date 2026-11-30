@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#14463a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Mi Almacén</title>
+<style>
+:root{--bg:#eef1ef;--card:#fff;--ink:#17231f;--mute:#5d6b65;--pine:#14463a;--onpine:#fff;--line:#d9e0dc;--warn:#b3261e;--warnbg:#fde8e5;--ok:#2f7d5b;--okbg:#e3f2ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714;--card:#18241f;--ink:#e9f0ec;--mute:#9db0a8;--pine:#58c19c;--onpine:#08130f;--line:#2a3a33;--warn:#ff9a8f;--warnbg:#3a1b18;--ok:#7fd6b2;--okbg:#17342a}}
+:root[data-theme="dark"]{--bg:#0f1714;--card:#18241f;--ink:#e9f0ec;--mute:#9db0a8;--pine:#58c19c;--onpine:#08130f;--line:#2a3a33;--warn:#ff9a8f;--warnbg:#3a1b18;--ok:#7fd6b2;--okbg:#17342a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+header{background:var(--pine);color:var(--onpine);padding:18px 16px 16px}
+h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}
+#sub{margin:2px 0 0;font-size:14px;opacity:.85}
+#sv{margin:2px 0 0;font-size:13px;opacity:.75}
+main{padding:14px 14px 0;max-width:640px;margin:0 auto}
+h2{font-size:18px;margin:0 0 4px}
+.hint,small{color:var(--mute);font-size:13px;display:block}
+.blk{margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tile b{display:block;font-size:26px;line-height:1.1}
+.tile span{font-size:12.5px;color:var(--mute)}
+.tile.bad{background:var(--warnbg);border-color:var(--warn)}
+.tile.bad b{color:var(--warn)}
+.banner{background:var(--warnbg);color:var(--warn);border:1px solid var(--warn);border-radius:12px;padding:10px 12px;margin-bottom:16px;font-weight:600}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.grow{flex:1;min-width:0}
+.row b,.top b{display:block;overflow-wrap:anywhere}
+.num{font-weight:700;white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pine);border-radius:3px}
+.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--okbg);color:var(--ok)}
+.chip.low{background:var(--warnbg);color:var(--warn)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.prices{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute);margin:8px 0 10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;background:var(--pine);color:var(--onpine);min-height:46px;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.del{background:transparent;color:var(--warn);border:1.5px solid var(--warn)}
+.acts .btn{padding:9px 12px;min-height:40px;font-size:14px}
+.acts{align-items:center}
+.sellbox{display:flex;gap:6px;align-items:center}
+.qty{width:64px;margin:0;padding:8px;min-height:40px;text-align:center}
+.btn:focus-visible,input:focus-visible,nav button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0}
+input{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input[readonly]{color:var(--mute)}
+#v-form .btn{width:100%;margin-top:8px}
+#f-hint{color:var(--warn);font-size:13px;min-height:18px;margin:0}
+#q{margin:0 0 6px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;font:inherit;font-weight:700;font-size:15px;border:0;background:none;color:var(--mute);padding:15px 4px;position:relative;cursor:pointer}
+nav button.on{color:var(--pine);box-shadow:inset 0 3px 0 var(--pine)}
+nav b{background:var(--warn);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px;margin-left:6px}
+#toast{position:fixed;left:14px;right:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6;max-width:612px;margin:0 auto}
+#toast.show{opacity:1}
+#toast.warn{background:var(--warn);color:#fff}
+.empty{color:var(--mute);padding:6px 2px}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>Mi Almacén</h1><p id="sub"></p><p id="sv">Se guarda solo en tu celular</p></header>
+<main>
+<section id="v-panel"></section>
+<section id="v-lista" hidden>
+<input id="q" type="search" placeholder="Buscar producto" autocomplete="off">
+<div id="list"></div>
+</section>
+<section id="v-form" hidden>
+<div class="card">
+<h2 id="ft">Cargar producto</h2>
+<label>ID de producto<input id="f-id" readonly></label>
+<label>Producto<input id="f-n" placeholder="Ej: Yerba 1 kg" autocomplete="off"></label>
+<label>Precio proveedor<input id="f-c" inputmode="decimal" placeholder="0"></label>
+<label>Precio de venta<input id="f-v" inputmode="decimal" placeholder="0"></label>
+<label>Stock<input id="f-s" inputmode="numeric" placeholder="0"></label>
+<p id="f-hint"></p>
+<button class="btn" id="f-save">Guardar producto</button>
+<button class="btn sec" id="f-cancel" hidden>Cancelar</button>
+<button class="btn del" id="f-del" hidden>Eliminar producto</button>
+</div>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fimp" accept=".json,application/json" style="display:none">
+<nav>
+<button data-v="panel" class="on">Panel<b id="bd" hidden></b></button>
+<button data-v="lista">Productos</button>
+<button data-v="form">Cargar</button>
+</nav>
+<script>
+var K='almacen_v1',LOW=5,S={next:1,p:[]},editId=null,tt;
+try{var raw=localStorage.getItem(K);if(raw){var o=JSON.parse(raw);if(o&&Array.isArray(o.p))S=o}}catch(e){}
+function $(i){return document.getElementById(i)}
+var ft;
+function save(){var t=JSON.stringify(S);try{localStorage.setItem(K,t);flash()}catch(e){toast('No se pudo guardar en este navegador',1)}idbPut(t)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(n){return '$'+Number(n).toLocaleString('es-AR')}
+function num(s){return parseFloat(String(s).replace(',','.'))}
+function find(id){return S.p.find(function(x){return x.id===id})}
+function toast(m,w){var t=$('toast');t.textContent=m;t.className='show'+(w?' warn':'');clearTimeout(tt);tt=setTimeout(function(){t.className=''},4000)}
+function alertLow(p){toast(p.s<=0?'“'+p.n+'” se quedó sin stock. Hay que pedir.':'Quedan '+p.s+' de “'+p.n+'”. Hay que pedir.',1);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function show(v){
+ ['panel','lista','form'].forEach(function(x){$('v-'+x).hidden=x!==v});
+ document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+ if(v==='form'&&editId===null)resetForm();
+ render();window.scrollTo(0,0)
+}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){if(b.dataset.v==='form')editId=null;show(b.dataset.v)}});
+function resetForm(){
+ ['f-n','f-c','f-v','f-s'].forEach(function(i){$(i).value=''});
+ $('f-id').value='#'+S.next;$('ft').textContent='Cargar producto';$('f-hint').textContent='';
+ $('f-cancel').hidden=true;$('f-del').hidden=true
+}
+function edit(id){
+ var p=find(id);if(!p)return;editId=id;
+ $('f-n').value=p.n;$('f-c').value=p.c;$('f-v').value=p.v;$('f-s').value=p.s;
+ $('f-id').value='#'+p.id;$('ft').textContent='Editar producto';
+ $('f-cancel').hidden=false;$('f-del').hidden=false;hint();show('form')
+}
+function hint(){var c=num($('f-c').value),v=num($('f-v').value);$('f-hint').textContent=(c>0&&v>=0&&v<c)?'El precio de venta es menor al del proveedor.':''}
+$('f-c').oninput=hint;$('f-v').oninput=hint;
+$('f-save').onclick=function(){
+ var n=$('f-n').value.trim(),c=num($('f-c').value),v=num($('f-v').value),s=parseInt($('f-s').value,10),p;
+ if(!n)return toast('Escribí el nombre del producto',1);
+ if(isNaN(c)||isNaN(v)||isNaN(s)||c<0||v<0||s<0)return toast('Completá precios y stock con números',1);
+ var was=editId!==null;
+ if(!was){p={id:S.next++,n:n,c:c,v:v,s:s,d:0};S.p.push(p)}
+ else{p=find(editId);p.n=n;p.c=c;p.v=v;p.s=s}
+ save();toast('Guardado: '+n);
+ if(p.s<=LOW)alertLow(p);
+ editId=null;
+ if(was)show('lista');else{resetForm();render();$('f-n').focus()}
+};
+$('f-cancel').onclick=function(){editId=null;show('lista')};
+$('f-del').onclick=function(){
+ var p=find(editId);if(p&&confirm('¿Eliminar “'+p.n+'”?')){S.p=S.p.filter(function(x){return x.id!==editId});save();editId=null;toast('Producto eliminado');show('lista')}
+};
+function sell(id){
+ var p=find(id);if(!p)return;
+ if(p.s<=0)return toast('No hay stock de “'+p.n+'”',1);
+ var el=$('qty'+id),q=parseInt(el&&el.value,10);
+ if(!(q>0))return toast('Elegí una cantidad válida',1);
+ if(q>p.s)return toast('Solo quedan '+p.s+' de “'+p.n+'”',1);
+ p.s-=q;p.d=(p.d||0)+q;save();render();
+ if(p.s<=LOW)alertLow(p);else toast('Vendido: '+q+' × '+p.n)
+}
+function restock(id){
+ var p=find(id);if(!p)return;
+ var q=parseInt(prompt('¿Cuántas unidades llegaron de “'+p.n+'”?',''),10);
+ if(q>0){p.s+=q;save();render();toast('Stock de “'+p.n+'”: '+p.s)}
+}
+function chip(p){return '<span class="chip'+(p.s<=LOW?' low':'')+'">'+(p.s<=0?'Sin stock':p.s<=LOW?'Quedan '+p.s:p.s+' en stock')+'</span>'}
+function card(inner){return '<div class="card row">'+inner+'</div>'}
+function nameBox(p,extra){return '<div class="grow"><b>'+esc(p.n)+'</b><small>ID '+p.id+'</small>'+(extra||'')+'</div>'}
+function block(t,h,items,empty){return '<div class="blk"><h2>'+t+'</h2><span class="hint">'+h+'</span>'+(items.length?items.join(''):'<p class="empty">'+empty+'</p>')+'</div>'}
+function render(){
+ var low=S.p.filter(function(p){return p.s<=LOW}).sort(function(a,b){return a.s-b.s});
+ var units=S.p.reduce(function(a,p){return a+p.s},0);
+ $('sub').textContent=S.p.length+' productos, '+units+' unidades en stock';
+ var bd=$('bd');bd.hidden=!low.length;bd.textContent=low.length;
+ if(!$('v-panel').hidden)renderPanel(low,units);
+ if(!$('v-lista').hidden)renderList()
+}
+function renderPanel(low,units){
+ var best=S.p.filter(function(p){return p.d>0}).sort(function(a,b){return b.d-a.d}).slice(0,5);
+ var max=best.length?best[0].d:1;
+ var worst=S.p.slice().sort(function(a,b){return (a.d||0)-(b.d||0)||a.id-b.id}).slice(0,5);
+ var h='';
+ if(low.length)h+='<div class="banner">Atención: '+low.length+(low.length===1?' producto tiene':' productos tienen')+' '+LOW+' o menos unidades.</div>';
+ h+='<div class="tiles"><div class="tile"><b>'+S.p.length+'</b><span>Productos</span></div><div class="tile"><b>'+units+'</b><span>Unidades</span></div><div class="tile'+(low.length?' bad':'')+'"><b>'+low.length+'</b><span>Por agotarse</span></div></div>';
+ h+=block('Por agotarse','Con '+LOW+' unidades o menos',low.map(function(p){return card(nameBox(p)+chip(p))}),'Todo en orden: ningún producto está por quedarse sin stock.');
+ h+=block('Más vendidos','Los que más salen',best.map(function(p){return card(nameBox(p,'<div class="bar"><i style="width:'+Math.round(p.d/max*100)+'%"></i></div>')+'<span class="num">'+p.d+' vend.</span>')}),'Todavía no registraste ventas. Tocá “Vender” en Productos.');
+ h+=block('Menos vendidos','Los que menos rotan',S.p.length?worst.map(function(p){return card(nameBox(p)+'<span class="num">'+(p.d?p.d+' vend.':'Sin ventas')+'</span>')}):[],'Cargá tus primeros productos en la pestaña Cargar.');
+ h+='<div class="blk"><h2>Tus datos</h2><span class="hint">Todo se guarda solo en este celular cada vez que cargás, vendés o editás. No tenés que hacer nada.</span><div class="acts" style="margin-top:8px"><button class="btn sec" onclick="exportJson()">Exportar copia (opcional)</button><button class="btn sec" onclick="importJson()">Importar copia</button></div></div>';
+ $('v-panel').innerHTML=h
+}
+function renderList(){
+ var q=$('q').value.trim().toLowerCase();
+ var items=S.p.filter(function(p){return !q||p.n.toLowerCase().indexOf(q)>-1||String(p.id)===q}).sort(function(a,b){return b.id-a.id});
+ $('list').innerHTML=items.length?items.map(function(p){
+  return '<div class="card"><div class="top"><div><b>'+esc(p.n)+'</b><small>ID '+p.id+'</small></div>'+chip(p)+'</div>'+
+  '<div class="prices"><span>Proveedor '+money(p.c)+'</span><span>Venta '+money(p.v)+'</span><span>Vendidos '+(p.d||0)+'</span></div>'+
+  '<div class="acts"><div class="sellbox"><input class="qty" id="qty'+p.id+'" type="number" inputmode="numeric" min="1" value="1" aria-label="Cantidad a vender"><button class="btn" onclick="sell('+p.id+')">Vender</button></div><button class="btn sec" onclick="restock('+p.id+')">Llegó mercadería</button><button class="btn sec" onclick="edit('+p.id+')">Editar</button></div></div>'
+ }).join(''):'<p class="empty">'+(S.p.length?'No hay productos con ese nombre.':'Todavía no cargaste productos. Andá a la pestaña Cargar.')+'</p>'
+}
+$('q').oninput=renderList;
+function backup(){
+ var t=JSON.stringify(S);
+ try{navigator.clipboard.writeText(t).then(function(){toast('Respaldo copiado. Pegalo en una nota o mensaje.')},function(){prompt('Copiá este texto:',t)})}catch(e){prompt('Copiá este texto:',t)}
+}
+function restore(){
+ var t=prompt('Pegá acá tu respaldo:');if(!t)return;
+ try{var o=JSON.parse(t);if(!o||!Array.isArray(o.p)||!o.next)throw 0;
+  if(confirm('Esto reemplaza los datos actuales. ¿Restaurar?')){S=o;save();render();toast('Respaldo restaurado')}
+ }catch(e){toast('El respaldo no es válido',1)}
+}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}
+function exportJson(){
+ var d=new Date().toISOString().slice(0,10),n='almacen-'+d+'.json';
+ var b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},3000);
+ toast('Archivo '+n+' guardado en Descargas')
+}
+function importJson(){$('fimp').click()}
+$('fimp').onchange=function(){
+ var f=this.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!Array.isArray(o.p)||!o.next)throw 0;
+  if(confirm('Esto reemplaza los datos actuales. ¿Importar?')){S=o;save();render();toast('Datos importados')}
+ }catch(e){toast('El archivo no es válido',1)}};
+ r.readAsText(f);this.value=''
+};
+
+var DBN='almacen_db';
+function idb(cb){try{var r=indexedDB.open(DBN,1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
+function idbPut(v){idb(function(db){if(!db)return;try{db.transaction('kv','readwrite').objectStore('kv').put(v,'S')}catch(e){}})}
+function idbGet(cb){idb(function(db){if(!db)return cb(null);try{var q=db.transaction('kv').objectStore('kv').get('S');q.onsuccess=function(){cb(q.result||null)};q.onerror=function(){cb(null)}}catch(e){cb(null)}})}
+function flash(){var e=$('sv');if(!e)return;e.textContent='Guardado ✓';clearTimeout(ft);ft=setTimeout(function(){e.textContent='Se guarda solo en tu celular'},2000)}
+(function(){
+ var had=false;try{had=!!localStorage.getItem(K)}catch(e){}
+ if(had){idbPut(JSON.stringify(S))}
+ else{idbGet(function(r){if(!r)return;try{var o=JSON.parse(r);if(o&&Array.isArray(o.p)&&o.p.length&&!S.p.length){S=o;try{localStorage.setItem(K,r)}catch(e){}render();toast('Datos recuperados')}}catch(e){}})}
+})();
+
+show('panel');
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+MI ALMACEN - app de stock (PWA, funciona sin internet)
+
+CONTENIDO
+index.html, manifest.json, sw.js, icon-192.png, icon-512.png (subir TODOS juntos, en la misma carpeta)
+
+PASO 1 - Publicarla (una sola vez, gratis)
+Render.com: crear un Static Site conectado a un repositorio de GitHub con estos archivos. Build Command vacio (o "echo ok"), Publish Directory ".".
+Alternativa simple: app.netlify.com/drop, arrastrar la carpeta descomprimida.
+La app tiene que abrirse con https:// para poder instalarse y funcionar offline.
+
+PASO 2 - Instalarla en el celular del almacenero
+Android (Chrome): abrir el link > menu de tres puntos > "Instalar app" o "Agregar a la pantalla principal".
+iPhone (Safari): abrir el link > boton Compartir > "Agregar a pantalla de inicio".
+Abrir siempre desde el icono nuevo. Despues de la primera apertura con internet, funciona sin conexion.
+
+DATOS
+Se guardan solos en el celular cada vez que se carga, vende o edita un producto (almacenamiento interno del navegador, sin internet).
+No hace falta hacer respaldos. Opcional: Panel > "Exportar copia" genera un archivo JSON, util para pasar los datos a otro celular ("Importar copia").
+
+ACTUALIZAR LA APP
+Si se cambia index.html, subir tambien sw.js con otro numero en C='almacen-v3' (por ejemplo v4) para que los celulares tomen la version nueva.
