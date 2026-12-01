@@ -1,40 +1,49 @@
-var C='almacen-v3',F=['index.html','manifest.json','icon-192.png','icon-512.png'];
+var C='almacen-v4',F=['index.html','manifest.json','icon-192.png','icon-512.png'];
 function clean(r){
   if(!r||!r.redirected)return Promise.resolve(r);
   return r.blob().then(function(b){return new Response(b,{status:r.status,statusText:r.statusText,headers:r.headers})});
 }
+function net(u){
+  return new Promise(function(res,rej){
+    var t=setTimeout(function(){rej(new Error('timeout'))},20000);
+    fetch(u,{cache:'reload'}).then(function(r){clearTimeout(t);res(r)},function(x){clearTimeout(t);rej(x)});
+  });
+}
+// Si algo no se puede guardar, la instalacion falla y se reintenta sola en la proxima apertura
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){
     return Promise.all(F.map(function(u){
-      return fetch(new Request(u,{cache:'reload'})).then(clean).then(function(r){if(r&&r.ok)return c.put(u,r)}).catch(function(){});
+      return net(u).then(function(r){
+        if(!r.ok)throw new Error('bad '+u);
+        return clean(r).then(function(x){return c.put(u,x)});
+      });
     }));
   }).then(function(){return self.skipWaiting()}));
 });
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}));
 });
-function fromCache(req){
-  return caches.open(C).then(function(c){
-    return c.match(req,{ignoreSearch:true}).then(function(r){return r||c.match('index.html')});
-  }).then(function(r){return r||new Response('Sin conexion. Abri la app una vez con internet.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})});
-}
 self.addEventListener('fetch',function(e){
   var req=e.request;
-  if(req.method!=='GET'||new URL(req.url).origin!==location.origin)return;
+  if(req.method!=='GET')return;
+  var url=new URL(req.url);
+  if(url.origin!==location.origin)return;
+  if(url.searchParams.has('reset'))return; // ?reset siempre va directo a la red
   if(req.mode==='navigate'){
-    e.respondWith(new Promise(function(resolve){
-      var done=false,t=setTimeout(function(){if(!done){done=true;fromCache(req).then(resolve)}},3000);
-      fetch(req).then(clean).then(function(r){
-        if(done)return;done=true;clearTimeout(t);
-        if(r&&r.ok){var cp=r.clone();caches.open(C).then(function(c){c.put('index.html',cp)}).catch(function(){});resolve(r)}
-        else fromCache(req).then(resolve);
-      }).catch(function(){if(done)return;done=true;clearTimeout(t);fromCache(req).then(resolve)});
+    e.respondWith(caches.open(C).then(function(c){
+      return c.match('index.html').then(function(hit){
+        // abre al instante desde el celular y actualiza en segundo plano
+        var upd=net('index.html').then(clean).then(function(r){
+          if(r&&r.ok)return c.put('index.html',r.clone()).then(function(){return r});
+          return r;
+        }).catch(function(){return null});
+        e.waitUntil(upd);
+        return hit||upd.then(function(r){return r||fetch(req)});
+      });
     }));
     return;
   }
   e.respondWith(caches.open(C).then(function(c){
-    return c.match(req,{ignoreSearch:true}).then(function(r){
-      return r||fetch(req).then(clean).catch(function(){return new Response('',{status:504})});
-    });
+    return c.match(req,{ignoreSearch:true}).then(function(hit){return hit||fetch(req)});
   }));
 });
