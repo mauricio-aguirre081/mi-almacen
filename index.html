@@ -207,7 +207,14 @@ function restore(){
  }catch(e){toast('El respaldo no es válido',1)}
 }
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}
+var RESET=/[?&]reset\b/.test(location.search);
+if(RESET&&'serviceWorker' in navigator){
+ var back=function(){location.replace(location.pathname)};
+ navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))})
+ .then(function(){return window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}):0})
+ .then(back,back);
+}
+if(!RESET&&'serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}
 function exportJson(){
  var d=new Date().toISOString().slice(0,10),n='almacen-'+d+'.json';
  var b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
