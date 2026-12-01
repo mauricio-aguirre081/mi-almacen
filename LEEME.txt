@@ -1,21 +1,26 @@
-MI ALMACEN - app de stock (PWA, funciona sin internet)
+MI ALMACEN - app de stock (PWA, funciona sin internet)  -  version 4
 
 CONTENIDO
 index.html, manifest.json, sw.js, icon-192.png, icon-512.png (subir TODOS juntos, en la misma carpeta)
 
-PASO 1 - Publicarla (una sola vez, gratis)
-Render.com: crear un Static Site conectado a un repositorio de GitHub con estos archivos. Build Command vacio (o "echo ok"), Publish Directory ".".
-Alternativa simple: app.netlify.com/drop, arrastrar la carpeta descomprimida.
-La app tiene que abrirse con https:// para poder instalarse y funcionar offline.
+PASO 1 - Publicarla en Render
+Usar "Static Site" (NO "Web Service"): el Static Site no se duerme. Build Command vacio (o "echo ok"), Publish Directory ".".
 
-PASO 2 - Instalarla en el celular del almacenero
-Android (Chrome): abrir el link > menu de tres puntos > "Instalar app" o "Agregar a la pantalla principal".
-iPhone (Safari): abrir el link > boton Compartir > "Agregar a pantalla de inicio".
-Abrir siempre desde el icono nuevo. Despues de la primera apertura con internet, funciona sin conexion.
+PASO 2 - Instalarla en el celular
+Android (Chrome): abrir el link > menu de tres puntos > "Instalar app".
+iPhone (Safari): abrir el link > Compartir > "Agregar a pantalla de inicio".
+Abrir siempre desde el icono. La app abre al instante desde el celular, aunque no haya internet o el servidor este lento.
 
 DATOS
-Se guardan solos en el celular cada vez que se carga, vende o edita un producto (almacenamiento interno del navegador, sin internet).
-No hace falta hacer respaldos. Opcional: Panel > "Exportar copia" genera un archivo JSON, util para pasar los datos a otro celular ("Importar copia").
+Se guardan solos en el celular cada vez que se carga, vende o edita un producto. No hace falta hacer respaldos.
+Opcional: Panel > "Exportar copia" genera un archivo JSON para pasar los datos a otro celular.
 
 ACTUALIZAR LA APP
-Si se cambia index.html, subir tambien sw.js con otro numero en C='almacen-v3' (por ejemplo v4) para que los celulares tomen la version nueva.
+1) Reemplazar los archivos en GitHub (Render publica solo). Si se cambia index.html, cambiar tambien el numero en la primera linea de sw.js (almacen-v4 -> almacen-v5).
+2) En el celular: abrir la app con internet, cerrarla y volver a abrirla. La version nueva aparece en la segunda apertura.
+
+SI LA APP SE QUEDA EN PANTALLA VERDE
+Abrir en Chrome (no desde el icono) el link de la app agregando ?reset al final, por ejemplo:
+  https://mi-almacen.onrender.com/?reset
+Esto limpia la copia de la app y la vuelve a instalar. NO borra los productos cargados.
+No usar "Borrar datos del sitio" en Chrome: eso si borra los productos.
